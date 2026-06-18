@@ -1,0 +1,58 @@
+{
+  "name": "community-matters",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:client": "vite --config client/vite.config.ts",
+    "dev:server": "tsx watch server/src/index.ts",
+    "build": "vite build --config client/vite.config.ts && tsc -p server/tsconfig.json && node scripts/prisma-generate.mjs",
+    "start": "node server/dist/index.js",
+    "postinstall": "node scripts/postinstall.mjs",
+    "db:migrate": "node scripts/ensure-env.mjs && prisma migrate deploy",
+    "db:migrate:dev": "node scripts/ensure-env.mjs && prisma migrate dev && npm run db:seed",
+    "db:setup": "npm run db:migrate:dev",
+    "db:seed": "node scripts/ensure-env.mjs && tsx prisma/seed.ts",
+    "hostinger:archive": "powershell -ExecutionPolicy Bypass -File scripts/prepare-hostinger-archive.ps1"
+  },
+  "dependencies": {
+    "@headlessui/vue": "^1.7.23",
+    "@heroicons/vue": "^2.2.0",
+    "@prisma/adapter-libsql": "^7.8.0",
+    "@prisma/adapter-mariadb": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mariadb": "^3.5.3",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.3.1",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "prisma": "^7.8.0",
+    "tailwindcss": "^4.1.11",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.2"
+  }
+}

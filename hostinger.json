@@ -1,0 +1,16 @@
+{
+  "app_type": "express",
+  "node_version": 24,
+  "build_script": "build",
+  "entry_file": "server/dist/index.js",
+  "output_directory": "client/dist",
+  "package_manager": "npm",
+  "_deploy_notes": [
+    "1. Create subdomain in hPanel (Websites -> Add Website -> Node.js web app).",
+    "2. Create MySQL database assigned to the subdomain.",
+    "3. Set env vars: DATABASE_URL (mysql://...), JWT_SECRET, NODE_ENV=production, PORT=3000.",
+    "4. Upload via npm run hostinger:archive then deploy ZIP, or connect GitHub.",
+    "5. After first deploy: npm run db:migrate && npm run db:seed via SSH (uses MySQL schema).",
+    "6. Framework override: express, Node 24, build=build, entry=server/dist/index.js."
+  ]
+}

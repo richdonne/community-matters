@@ -1,0 +1,15 @@
+node_modules/
+dist/
+client/dist/
+server/dist/
+.env
+.env.local
+prisma/dev.db
+prisma/dev.db-journal
+prisma/prisma/
+server/src/generated/
+community-matters-deploy.zip
+.cursor/
+*.log
+.DS_Store
+Thumbs.db
